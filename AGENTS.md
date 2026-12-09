@@ -168,18 +168,15 @@ can-dev、can-radar、can-efb 都是踩了才关的。
 关掉不等于不检查：写操作的 Origin 比对显式配置的 `PUBLIC_ORIGIN`，见
 `src/pages/api/v1/[...path].ts`，那个值反代动不了。
 
-## 和 can-web 共享的那些文件
+## 从 can-web 搬过来、现在各走各的文件
 
-`src/lib/i18n.ts`、`src/lib/useOverlay.ts`、`src/lib/atis.ts`、
-`src/lib/atcReservations.ts` 以及三个岛屿，都是从 can-web **逐字复制**的，没有抽成包。
+`src/lib/i18n.ts` 和那几本词典的 `frame` / `common` / `notFound` 命名空间当初是从
+can-web **逐字复制**的，没有抽成包。`src/lib/atis.ts`、`src/lib/atcReservations.ts`、
+`useOverlay`（现在在 can-ui 的样式层里）、`divisions.ts` 和三个岛屿都已各自演化：
+can-web 里已经没有这些文件，改它们不用去看 can-web。
 
-这是有意的，和三个卫星站点各自抄 `config.ts` 是同一个理由：几个站各自部署、各自
-有自己的节奏，绑成一个包意味着改主站的一个按钮圆角会顺手改掉这里。代价是它们会
-慢慢漂移，所以：**改动这些文件之前，先去 can-web 看一眼那边是什么样**，如果是通
-用的修复，两边都改。
-
-`src/lib/divisions.ts` 不再是 can-web 的副本（can-web 那份已经删除），它是这个站自己
-的分部规则。
+和三个卫星站点各自抄 `config.ts` 是同一个理由：几个站各自部署、各自有自己的节奏，
+绑成一个包意味着改主站的一个按钮圆角会顺手改掉这里。
 
 `src/styles/globals.css` 不再是 can-web 的副本：它只 import can-ui 的样式，再加载
 `@tailwindcss/typography`（`/rules/<分部>` 的正文用 `prose`，can-ui 不带这个插件）。
@@ -188,21 +185,18 @@ can-dev、can-radar、can-efb 都是踩了才关的。
 `formatLocal`），门槛是 can-ui 的 `RATING_SUP`，文件名保持不变是为了让预约看板那个岛屿的 import
 路径一个字都不用改。文件顶上写着这件事。
 
-四本词典（`language/*.json`）里，下面这些命名空间是从 can-web 的对应文件里**整段
-切**出来的，键名一个字没改：`frame` / `controllers` / `atis` /
-`atcReservations` / `divisions` / `common` / `notFound`。所以往回同步一条翻译，是
-从 can-web 那边把同名的那一段拷过来，而不是手改。
-
-**`setup` 是例外，它是这个站自己的。** can-web 上没有对应的键，因为那边根本没有
-「第一次」这个概念 —— 见上面的〈第一次进来：没有归属分部就先选分部〉。改它不用去
-看 can-web。
+四本词典（`language/*.json`）里，只有 `frame` / `common` / `notFound` 三个命名空间
+当初是从 can-web 整段切出来的，而且早就各自加了键（`frame` 里这边多 `controllers`，
+can-web 多 `home` / `feedback` / `downloads` 等）。`controllers` / `atis` /
+`atcReservations` / `divisions` / `setup` 这个站自己的，can-web 里没有。**不要**再拿
+can-web 的词典往回覆盖。
 
 ## 本地开发
 
 ```bash
 bun install
 bun run dev            # :4326
-bun run lint           # format:check + astro check + vue-tsc —— CI 就跑这一条
+bun run lint           # format:check + astro check + vue-tsc + bun test —— CI 另外还跑 `bun run build` 和 `bun run check:pages`
 bun run build
 ```
 
@@ -240,10 +234,10 @@ Cloudflare 那侧终止。所以清单里没有 cert-manager 注解，也没有 
 拿不到它们 —— 表现为 deploy 在「Check cluster credentials」那一步失败，报「缺少
 KUBECONFIG_B64」。这个仓库最初建成私有，正是这么红了一次。
 
-这也解释了组织里的分布：跑在 jyl-tyo 上的几个（can-dev / can-radar / can-exam /
-这个）全是公开仓库，而私有的那些（can-web / can-efb / can-atc / can-audio）一个
-都没部署。can-api 是私有且已部署，但它在**另一个组织**（`JianyueLab`）下，不是
-反例。
+这也解释了组织里的分布：跑在 jyl-tyo 上的站点全是公开仓库（can-dev / can-radar /
+can-exam / can-efb / can-web / can-portal / can-database / can-va / 这个）。can-api、
+can-db、can-va-api 是私有且已部署的服务，它们和站点一样在 `JianyueLab-Org` 下，走
+集群里的 `deployer` service account（`KUBECONFIG_B64`），不是反例。
 
 改回私有 = CI 立刻不能部署。
 
