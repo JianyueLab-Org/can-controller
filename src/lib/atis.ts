@@ -492,7 +492,7 @@ export type AtisSlot = (typeof ATIS_SLOTS)[number];
 /**
  * Build the URL to paste into EuroScope's "ATIS maker URL" field. EuroScope
  * substitutes its own macros at call time, so they must stay literal (never
- * URL-encoded) here. `origin` is the public origin of this site.
+ * URL-encoded) here. `origin` is can-api's public origin.
  */
 export function buildAtisMakerUrl(
   origin: string,

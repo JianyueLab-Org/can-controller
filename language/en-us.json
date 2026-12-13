@@ -161,7 +161,8 @@
       "step1": "In EuroScope open the Voice ATIS dialog (click the ATIS letter, top-left) and paste this URL into the 'ATIS maker URL' field.",
       "step2": "Type your airport ICAO into the 'ATIS airport' field and press 'Get METAR' — the macros can't resolve until an airport and METAR are loaded.",
       "step3": "Press 'Test URL' to see the ATIS, then connect your XXXX_ATIS position.",
-      "note": "The $atisairportA / $arrrwy / $deprwy / $atiscodeA / $metar macros are filled by EuroScope at runtime, so this URL never changes. The macros must carry the ATIS slot letter (A–D) — unsuffixed spellings resolve to no airport and EuroScope answers 'unable to extract names from URL'. If it still says that, the ATIS airport field for that slot is empty — load it and Get METAR first. The ICAO above is only for the preview here."
+      "note": "The $atisairportA / $arrrwy / $deprwy / $atiscodeA / $metar macros are filled by EuroScope at runtime, so this URL never changes. The macros must carry the ATIS slot letter (A–D) — unsuffixed spellings resolve to no airport and EuroScope answers 'unable to extract names from URL'. If it still says that, the ATIS airport field for that slot is empty — load it and Get METAR first. The ICAO above is only for the preview here.",
+      "migration": "This URL now points at api.ceruleanavi.net. If your EuroScope still has an old URL starting with ceruleanavi.net/api/v1/atis, replace it with the one above by 2026-12-31: old URLs are not guaranteed to work from 2027-01-01."
     },
     "slot": {
       "label": "ATIS slot",

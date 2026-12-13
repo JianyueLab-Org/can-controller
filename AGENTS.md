@@ -146,16 +146,16 @@ k8s 探针用 `/healthz`。
 
 **这些门槛是便利，不是边界。** 真正的判断在 can-api 每条路由自己的守卫上；把门槛改小只会让界面多出几个点下去必然 403 的按钮。
 
-### ATIS maker URL 指向主站，不是本站
+### ATIS maker URL 指向 can-api，不是本站
 
-`src/pages/atis.astro` 传给岛屿的 `origin` 是 `CAN_WEB_ORIGIN`
-（`https://ceruleanavi.net`），不是本站。两个各自独立的理由，那个文件上写全了：
+`src/pages/atis.astro` 传给岛屿的 `origin` 是 `CAN_API_ORIGIN`
+（`https://api.ceruleanavi.net`）。
 
-1. `/api/v1/atis` 对外的地址在**主站的转发白名单**里，而那条 URL 已经被一批管制
-   员粘进各自机器上的 EuroScope 了。改掉它等于让那些人下次上线时 ATIS 静默失
-   效，两边的 CI 谁也发现不了。
-2. `Astro.url.origin`（can-web 那边传的东西）在这个部署里本来就是错的：TLS 在
-   Cloudflare 那侧终止，从 `Host` 头推出来的是 `http://`。
+1. `/api/v1/atis` 是 can-api 的接口。主站 `ceruleanavi.net/api/…` 的兼容转发支
+   持到 2026-12-31（含当日），2027-01-01 起不再保证。已粘进 EuroScope 的旧 URL
+   要管制员自己换，页面上有提示。
+2. 不能用 `Astro.url.origin`：TLS 在 Cloudflare 那侧终止，从 `Host` 头推出来的
+   是 `http://`。
 
 ### `checkOrigin` 必须是关的
 
