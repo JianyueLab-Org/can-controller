@@ -161,7 +161,8 @@
       "step1": "EuroScopeでVoice ATISダイアログを開き（左上のATIS識別符号をクリック）、このURLを「ATIS maker URL」欄に貼り付けます。",
       "step2": "「ATIS airport」欄に飛行場のICAOコードを入力し、「Get METAR」を押します。飛行場とMETARが読み込まれるまでマクロは解決できません。",
       "step3": "「Test URL」でATISを確認し、XXXX_ATIS席に接続します。",
-      "note": "$atisairportA / $arrrwy / $deprwy / $atiscodeA / $metar の各マクロはEuroScopeが実行時に埋めるため、このURLは変わりません。マクロにはATISスロットの識別符号（A〜D）が必要です。付けない書き方では飛行場が解決されず、EuroScopeは「unable to extract names from URL」と応答します。それでも同じ表示になる場合は、そのスロットのATIS airport欄が空です。先に入力してGet METARを実行してください。上のICAOコードはここでのプレビュー用です。"
+      "note": "$atisairportA / $arrrwy / $deprwy / $atiscodeA / $metar の各マクロはEuroScopeが実行時に埋めるため、このURLは変わりません。マクロにはATISスロットの識別符号（A〜D）が必要です。付けない書き方では飛行場が解決されず、EuroScopeは「unable to extract names from URL」と応答します。それでも同じ表示になる場合は、そのスロットのATIS airport欄が空です。先に入力してGet METARを実行してください。上のICAOコードはここでのプレビュー用です。",
+      "migration": "URLの接続先は api.ceruleanavi.net に変わりました。EuroScope に ceruleanavi.net/api/v1/atis で始まる旧URLを貼っている場合は、2026-12-31 までに上の新しいURLに置き換えてください。旧URLは 2027-01-01 以降の動作を保証しません。"
     },
     "slot": {
       "label": "ATISスロット",

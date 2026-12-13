@@ -81,12 +81,11 @@ spec:
           ports:
             - containerPort: 4321
           env:
-            # 数据全部来自 can-api。
+            # 数据全部来自 can-api。也是 ATIS maker URL 的主机名，见
+            # src/pages/atis.astro。
             - name: CAN_API_ORIGIN
               value: https://api.ceruleanavi.net
-            # 登录页、侧栏里那一排跨站链接，以及 ATIS maker URL 的主机名。
-            # 最后一条尤其不能改成本站：那条 URL 已经粘进管制员各自机器上的
-            # EuroScope 了，见 src/pages/atis.astro。
+            # 登录页和侧栏里那一排跨站链接。
             - name: CAN_WEB_ORIGIN
               value: https://ceruleanavi.net
             # 侧栏里教员那一组和 ADM 那一条指向的门户。那几个页面原本在主站，

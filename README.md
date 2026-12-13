@@ -25,11 +25,11 @@ bun run build
 
 ## 环境变量
 
-| 变量             | 默认值                               | 用途                                          |
-| ---------------- | ------------------------------------ | --------------------------------------------- |
-| `CAN_API_ORIGIN` | `https://api.ceruleanavi.net`        | 数据层。SSR 和同源反代都打它                  |
-| `CAN_WEB_ORIGIN` | `https://ceruleanavi.net`            | 登录页、侧栏跨站链接、ATIS maker URL 的主机名 |
-| `PUBLIC_ORIGIN`  | `https://controller.ceruleanavi.net` | 写操作的 Origin 比对基准，**必须显式配置**    |
+| 变量             | 默认值                               | 用途                                                  |
+| ---------------- | ------------------------------------ | ----------------------------------------------------- |
+| `CAN_API_ORIGIN` | `https://api.ceruleanavi.net`        | 数据层。SSR 和同源反代都打它；ATIS maker URL 的主机名 |
+| `CAN_WEB_ORIGIN` | `https://ceruleanavi.net`            | 登录页、侧栏跨站链接                                  |
+| `PUBLIC_ORIGIN`  | `https://controller.ceruleanavi.net` | 写操作的 Origin 比对基准，**必须显式配置**            |
 
 三个都不是密钥，容器里以明文环境变量传（`deploy/k8s.yaml`）。
 

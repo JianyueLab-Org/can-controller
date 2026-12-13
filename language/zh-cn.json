@@ -161,7 +161,8 @@
       "step1": "在 EuroScope 中打开语音 ATIS 对话框（点击左上角的 ATIS 字母），并将此链接粘贴到 'ATIS maker URL' 字段。",
       "step2": "在 'ATIS airport' 字段中输入机场 ICAO，然后点击 'Get METAR'——在加载机场和 METAR 之前，宏无法解析。",
       "step3": "点击 'Test URL' 查看 ATIS，然后连接你的 XXXX_ATIS 席位。",
-      "note": "$atisairportA / $arrrwy / $deprwy / $atiscodeA / $metar 等宏由 EuroScope 在运行时填充，因此此链接始终不变。宏必须带上 ATIS 位号字母（A–D）——不带字母的写法无法对应到任何机场，EuroScope 会提示 'unable to extract names from URL'。若仍出现该提示，则表示该位号的 ATIS airport 字段为空——请先填入机场并 Get METAR。上方的 ICAO 仅用于此处预览。"
+      "note": "$atisairportA / $arrrwy / $deprwy / $atiscodeA / $metar 等宏由 EuroScope 在运行时填充，因此此链接始终不变。宏必须带上 ATIS 位号字母（A–D）——不带字母的写法无法对应到任何机场，EuroScope 会提示 'unable to extract names from URL'。若仍出现该提示，则表示该位号的 ATIS airport 字段为空——请先填入机场并 Get METAR。上方的 ICAO 仅用于此处预览。",
+      "migration": "链接地址已改为 api.ceruleanavi.net。如果你的 EuroScope 里粘贴的是 ceruleanavi.net/api/v1/atis 开头的旧链接，请在 2026-12-31 前换成上面的新链接：旧链接从 2027-01-01 起不再保证可用。"
     },
     "slot": {
       "label": "ATIS 位号",

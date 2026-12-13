@@ -380,6 +380,10 @@ async function copy(value: string, which: "url" | "text") {
             <Icon name="informationCircle" class="mt-0.5 size-4 shrink-0" />
             <p>{{ t("url.note") }}</p>
           </div>
+          <div class="mt-3 flex items-start gap-2 text-sm text-ink">
+            <Icon name="informationCircle" class="mt-0.5 size-4 shrink-0" />
+            <p>{{ t("url.migration") }}</p>
+          </div>
         </Card>
       </div>
     </div>
