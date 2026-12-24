@@ -6,9 +6,7 @@
 # 建好，所以这里**没有** cert-manager 注解、也**没有** tls: 块，TLS 在
 # Cloudflare 那一侧终止。
 #
-# **这个站没有应用级 Secret，一个都不需要。**（下面那枚 `ghcr-pull` 不算：它是
-# kubelet 拉私有镜像的凭据，和这个应用运行时读什么无关，Pod 里读不到它。）
-# can-dev 要手工注册一个 OAuth 应用、要
+# **这个站没有应用级 Secret，一个都不需要。** can-dev 要手工注册一个 OAuth 应用、要
 # CAN_CLIENT_SECRET 和 SESSION_SECRET；这里一样都不要，因为它根本不参与 OAuth：
 # 会话由 can-api 签在**父域**上，成员在主站登录过，cookie 就跟着同源请求到这
 # 里，这个站只负责把它转发回 can-api。少一份凭据就少一个泄漏面 —— 如果哪天有人
@@ -17,9 +15,7 @@
 # **已经上线**：controller.ceruleanavi.net，2026-08-16。主机名由
 # cloudflare-tunnel 控制器自己登记，无需手工建 DNS 记录。
 #
-# 还欠一件事，不在这个仓库里：**在 can-web 上给 /controllers/* 加转向**。那四个
-# 地址在成员的书签、Discord 的置顶和各分部自己的文档里躺了很久，而这个仓库里的
-# 任何东西都通知不到它们。在那之前两边都活着，主站那份是权威的。
+# can-web 的 /controllers/* 只剩转发页，把旧地址转到这里。
 #
 # **不需要**把这个域加进 can-api 的 ALLOWED_ORIGINS —— 浏览器只打本站的同源反
 # 代，从不直连 can-api，那正是 src/pages/api/v1/[...path].ts 存在的理由。
@@ -85,12 +81,10 @@ spec:
             # src/pages/atis.astro。
             - name: CAN_API_ORIGIN
               value: https://api.ceruleanavi.net
-            # 登录页和侧栏里那一排跨站链接。
+            # 登录页，以及外壳网络切换器里的主站入口。
             - name: CAN_WEB_ORIGIN
               value: https://ceruleanavi.net
-            # 侧栏里教员那一组和 ADM 那一条指向的门户。那几个页面原本在主站，
-            # 后来整段搬去了 can-portal —— 主站上还有转发页接着，所以这一条配错
-            # 不会立刻坏，只会让每一次点击多一跳 301。
+            # 外壳网络切换器里的门户入口。
             - name: CAN_PORTAL_ORIGIN
               value: https://portal.ceruleanavi.net
             # 写操作的 Origin 比对基准。必须是显式值：反代后面从 Host 推出来的
