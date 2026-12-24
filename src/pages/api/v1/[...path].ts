@@ -35,8 +35,7 @@ interface Allowed {
 
 /** 精确匹配的路径。 */
 const ALLOW_LIST: Record<string, Allowed> = {
-  // 外壳：账户区、退出按钮。
-  "auth/session": { methods: ["GET"], who: "middleware / AppLayout" },
+  // 外壳：退出按钮。会话由服务端直接问 can-api（`src/server/canApi.ts`），不走这里。
   "auth/signout": { methods: ["POST"], who: "CanFrame 账户菜单退出登录" },
 
   // 概览：成员自己的资料（席位权限、分部、等级）。

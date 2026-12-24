@@ -4,16 +4,14 @@
  *
  * **为什么这是一道门，而不是概览页上的一行「未分配」。** 没有归属分部的成员，
  * 这个站上几乎每一格都是空的 —— 席位权限是空的（权限由分部授予）、课程是空的
- * （培训由归属分部的教员安排）、管制时长是 00:00:00。can-web 上它表现为一张写
- * 着「未分配」的统计卡，夹在另外两张有数字的卡中间，看起来像一条状态而不像一件
- * 待办。考试中心的 `/exams/divisions` 已经删除，旧地址 301 到本页；访问分部在
- * `VisitingDivisions.vue` 里加。这里把归属分部提到最前面，并且在设置完成之前不
- * 渲染概览的其余部分 —— 那些部分此刻没有内容可显示。
+ * （培训由归属分部的教员安排）、管制时长是 00:00:00。can-web 的
+ * `/exams/divisions` 301 到本页；访问分部在 `VisitingDivisions.vue` 里加。这里把归
+ * 属分部提到最前面，并且在设置完成之前不渲染概览的其余部分 —— 那些部分此刻没有
+ * 内容可显示。
  *
  * **这个写操作是不可逆的。** 归属分部只能自己设一次，之后的转部要教员来做（见
  * can-api 的 `internal/api/pilot.go`：`setHome` 在 home 非空时答 `homeLocked`）。
- * 所以它和 can-web 的 `Divisions.vue` 一样走一次显式确认，而且确认框里重复一遍
- * 「设置后无法自行更改」——文案是同一批词条，不是新写的。
+ * 所以它走一次显式确认，而且确认框里重复一遍「设置后无法自行更改」。
  *
  * **这个组件不读 `/api/v1/pilot/divisions` 的 GET**，读它的是
  * `VisitingDivisions.vue`。那条 GET 回的 `canSetHome` 定义就是 `home == nil`
@@ -34,7 +32,7 @@ import {
 import { apiFetch } from "@/lib/canApi";
 
 const props = defineProps<{
-  /** `divisions` 命名空间 —— 和 can-web 的选分部界面共用同一批词条。 */
+  /** `divisions` 命名空间，和 `VisitingDivisions.vue` 共用。 */
   messages: Record<string, unknown>;
   /** `setup` 命名空间 —— 只有这个站有的「第一次」那几句。 */
   setupMessages: Record<string, unknown>;

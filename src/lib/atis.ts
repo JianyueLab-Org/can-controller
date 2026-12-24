@@ -10,8 +10,8 @@
  * Keep both implementations equivalent.
  *
  * Browser-safe on purpose (no node/network/prisma): the Vue island imports it
- * directly. The actual network fetch of a METAR is server-only and lives in
- * `src/server/metar.ts`.
+ * directly. This module does not fetch METARs: `AtisMaker.vue` reads them from
+ * can-api's `/api/v1/controller/metar` through this site's proxy.
  */
 
 export interface CloudLayer {

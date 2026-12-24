@@ -102,20 +102,17 @@ can-ui `SITE_PAGES` 里其他站的页面（按 `minRating` 筛）。
 ### 第一次进来：没有归属分部就先选分部
 
 概览页（`/`）在成员**还没有归属分部**时，渲染的不是概览而是一道门
-（`src/components/HomeDivisionSetup.vue`）。这是这个站相对 can-web 唯一一处**行为**
-上的改动，不是搬家的副作用：
+（`src/components/HomeDivisionSetup.vue`）：
 
-- can-web 上，「没有归属分部」表现为概览上一张写着「未分配」的统计卡，夹在另外两
-  张有数字的卡中间 —— 看起来像一条状态，不像一件待办。
-- 考试中心的 `/exams/divisions` 已经删除，旧地址 301 到 `/`。访问分部在
+- can-web 的 `/exams/divisions` 301 到这里的 `/`。访问分部在
   `VisitingDivisions.vue` 里加。
-- 在那之前，这一页上几乎每一格都是空的：席位权限由分部授予，培训由归属分部的教员
+- 在选定归属分部之前，这一页上几乎每一格都是空的：席位权限由分部授予，培训由归属分部的教员
   安排，管制时长是 0。所以在设置完成之前不渲染概览的其余部分，不是在藏东西 ——
   那些部分此刻没有内容。
 
-这个写入**不可逆**（归属分部只能自己设一次，之后的转部要教员来做），所以它和
-can-web 的 `Divisions.vue` 一样走一次显式确认，且确认框里重复一遍「设置后无法自行
-更改」。文案共用 `divisions` 那一批词条，只有「第一次」的那几句在 `setup` 里。
+这个写入**不可逆**（归属分部只能自己设一次，之后的转部要教员来做），所以它走一次
+显式确认，且确认框里重复一遍「设置后无法自行更改」。文案共用 `divisions` 那一批词条，
+只有「第一次」的那几句在 `setup` 里。
 
 它**不读** `/api/v1/pilot/divisions` 的 GET —— 那条 GET 回的 `canSetHome` 定义就是
 「还没有归属分部」，而概览页已经从 `pilot/data` 知道了。转发白名单里 `pilot/divisions`
@@ -170,13 +167,10 @@ can-dev、can-radar、can-efb 都是踩了才关的。
 
 ## 从 can-web 搬过来、现在各走各的文件
 
-`src/lib/i18n.ts` 和那几本词典的 `frame` / `common` / `notFound` 命名空间当初是从
-can-web **逐字复制**的，没有抽成包。`src/lib/atis.ts`、`src/lib/atcReservations.ts`、
-`useOverlay`（现在在 can-ui 的样式层里）、`divisions.ts` 和三个岛屿都已各自演化：
-can-web 里已经没有这些文件，改它们不用去看 can-web。
-
-和三个卫星站点各自抄 `config.ts` 是同一个理由：几个站各自部署、各自有自己的节奏，
-绑成一个包意味着改主站的一个按钮圆角会顺手改掉这里。
+`src/lib/i18n.ts` 只把本站的四本词典交给 can-ui 的 `createSiteI18n`；翻译逻辑在
+`@jianyuelab-org/can-ui/i18n` 里。`useOverlay` 也在 can-ui 里。`src/lib/atis.ts`、
+`src/lib/atcReservations.ts`、`divisions.ts` 和三个岛屿在 can-web 里已经没有，改它们
+不用去看 can-web。
 
 `src/styles/globals.css` 不再是 can-web 的副本：它只 import can-ui 的样式，再加载
 `@tailwindcss/typography`（`/rules/<分部>` 的正文用 `prose`，can-ui 不带这个插件）。
@@ -185,9 +179,9 @@ can-web 里已经没有这些文件，改它们不用去看 can-web。
 `formatLocal`），门槛是 can-ui 的 `RATING_SUP`，文件名保持不变是为了让预约看板那个岛屿的 import
 路径一个字都不用改。文件顶上写着这件事。
 
-四本词典（`language/*.json`）里，只有 `frame` / `common` / `notFound` 三个命名空间
-当初是从 can-web 整段切出来的，而且早就各自加了键（`frame` 里这边多 `controllers`，
-can-web 多 `home` / `feedback` / `downloads` 等）。`controllers` / `atis` /
+四本词典（`language/*.json`）里，`frame` / `common` 两个命名空间和 can-web 同名，但
+键不同（`frame` 里这边多 `controllers`，can-web 多 `home` / `feedback` /
+`downloads` 等）。`controllers` / `atis` /
 `atcReservations` / `divisions` / `setup` 这个站自己的，can-web 里没有。**不要**再拿
 can-web 的词典往回覆盖。
 
@@ -234,18 +228,14 @@ Cloudflare 那侧终止。所以清单里没有 cert-manager 注解，也没有 
 拿不到它们 —— 表现为 deploy 在「Check cluster credentials」那一步失败，报「缺少
 KUBECONFIG_B64」。这个仓库最初建成私有，正是这么红了一次。
 
-这也解释了组织里的分布：跑在 jyl-tyo 上的站点全是公开仓库（can-dev / can-radar /
-can-exam / can-efb / can-web / can-portal / can-database / can-va / 这个）。can-api、
-can-db、can-va-api 是私有且已部署的服务，它们和站点一样在 `JianyueLab-Org` 下，走
-集群里的 `deployer` service account（`KUBECONFIG_B64`），不是反例。
+can-dev / can-radar / can-exam / can-efb / can-portal / can-database / can-va 和这个
+站都是公开仓库。can-web、can-api、can-db、can-bot 是私有仓库，各自在仓库级配了
+`KUBECONFIG_B64`。这个仓库没有仓库级 secret，改回私有 CI 就不能部署。
 
-改回私有 = CI 立刻不能部署。
+### 绕过 Cloudflare 探 Pod
 
-### 用 curl 探这个站永远是 403
-
-Cloudflare 对整个 zone 开着 bot challenge，`cf-mitigated: challenge`。
-`exam.ceruleanavi.net` 和 `radar.ceruleanavi.net` 这两个活得好好的站对 curl 也一样答
-403 —— 所以**403 不是这个站坏了**。要验证 Pod 真的在服务，绕过 Cloudflare：
+响应是 403 且带 `cf-mitigated: challenge` 时，那是 Cloudflare 拦的，不是这个站答的。
+要验证 Pod 真的在服务，绕过 Cloudflare：
 
 ```bash
 kubectl -n can-controller port-forward svc/app 18080:80
@@ -255,8 +245,7 @@ curl http://127.0.0.1:18080/api/v1/pilot/data                               # 40
 ```
 
 最后那条值得单独说：不带 cookie 时它必须是 **401**（can-api 答的），不是 502。
-502 意味着 Pod 连不上 can-api，而首页那个 302 两种情况下**看起来一模一样** ——
-会话解不出来和上游挂了都会把人送去登录页。
+502 意味着 Pod 连不上 can-api，这时首页答 503（`Retry-After: 5`），不会 302 去登录页。
 
 ## 主站那一份已经撤了
 
@@ -266,8 +255,8 @@ curl http://127.0.0.1:18080/api/v1/pilot/data                               # 40
 起**这个站是唯一的权威**，不再有「两边都活着」的过渡期 —— 主站上那些页面、它们
 的岛屿和 `src/content/rules/` 都删掉了。
 
-那份转发是必需的、也是脆的：它是一张手写的对应表，没有任何测试盯着它。这里加一
-个新页面时，如果 can-web 上有对应的旧地址，顺手去那张表里补一行。
+那份转发是一张手写的对应表，由 can-web 的 `src/lib/legacyForwardingHttp.test.ts` 抽查
+其中几条。这里加一个新页面时，如果 can-web 上有对应的旧地址，顺手去那张表里补一行。
 
 另外：**不要**把这个域加进 can-api 的 `ALLOWED_ORIGINS`。浏览器从不直连
 can-api，那正是同源反代存在的理由。
